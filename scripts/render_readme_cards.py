@@ -244,7 +244,7 @@ ANIM_CSS = """
   60%{opacity:1;transform:translateY(-6px) rotate(.8deg)}80%{transform:translateY(2px) rotate(-.2deg)}
   100%{opacity:1;transform:none}}
 @keyframes cpop{0%{opacity:0;transform:scale(.3)}100%{opacity:1;transform:scale(1)}}
-@keyframes sweepName{0%{transform:translateX(-100%)}32%,100%{transform:translateX(330%)}}
+@keyframes sweepName{0%{transform:translateX(-100%)}32%,100%{transform:translateX(120%)}}
 @keyframes sweepTile{0%{transform:translateX(-110%)}38%,100%{transform:translateX(330%)}}
 @keyframes nudge{0%,100%{transform:translateX(0)}50%{transform:translateX(5px)}}
 @keyframes beat{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.7);opacity:.45}}
@@ -389,21 +389,22 @@ def portrait_image(path: Path) -> str | None:
 def card_hero() -> str:
     h, t0 = 376, T_HERO
     lines = PROFILE["name_lines"]
-    size = 68
-    while max(text_width("serif", l, size) for l in lines) > 500 and size > 40:
+    size = 96
+    while max(text_width("serif", l, size) for l in lines) > 800 and size > 40:
         size -= 2
     lead = size * 1.02
-    y1 = 140
+    name_w = max(text_width("serif", l, size) for l in lines)
+    y1 = 132
     name_svg, clip_texts = [], []
     for i, line in enumerate(lines):
         y = y1 + i * lead
-        name_svg.append(f'<text x="48" y="{y:.0f}" font-size="{size}" '
+        name_svg.append(f'<text x="450" y="{y:.0f}" text-anchor="middle" font-size="{size}" '
                         f'{an("serif ink a-rise", t0 + .25 + i * .18)}>{esc(line)}</text>')
-        clip_texts.append(f'<text x="48" y="{y:.0f}" font-size="{size}" class="serif">{esc(line)}</text>')
+        clip_texts.append(f'<text x="450" y="{y:.0f}" text-anchor="middle" font-size="{size}" class="serif">{esc(line)}</text>')
     y_tag = y1 + (len(lines) - 1) * lead + 42
-    tag_lines = wrap(PROFILE["tagline"], "sans", 18, 480, 3)
+    tag_lines = wrap(PROFILE["tagline"], "sans", 18, 560, 3)
     tag_svg = "".join(
-        f'<text x="48" y="{y_tag + i * 27:.0f}" font-size="18" {an("sans mute a-rise", t0 + .8 + i * .1)}>{esc(l)}</text>'
+        f'<text x="450" y="{y_tag + i * 27:.0f}" text-anchor="middle" font-size="18" {an("sans mute a-rise", t0 + .8 + i * .1)}>{esc(l)}</text>'
         for i, l in enumerate(tag_lines))
 
     cx, cy, r = 726, 158, 104
@@ -425,7 +426,7 @@ def card_hero() -> str:
     else:
         face = ""
 
-    ecg = ecg_path(48, 852, 332)
+    ecg = ecg_path(48, 852, 346)
     dot = ""
     if not STATIC:  # SMIL pulse that travels along the trace after it has drawn in
         dot = (f'<g class="smil"><circle r="5" fill="var(--accent)" opacity="0">'
@@ -436,9 +437,9 @@ def card_hero() -> str:
     body = f"""{card_bg(W, h)}
 {rings}
 {face}
-<text x="48" y="70" font-size="13" letter-spacing="2.2" {an("mono mm acc a-fade", t0 + .1)}>{esc(PROFILE["kicker"].upper())}</text>
+<text x="450" y="58" text-anchor="middle" font-size="13" letter-spacing="2.2" {an("mono mm acc a-fade", t0 + .1)}>{esc(PROFILE["kicker"].upper())}</text>
 {"".join(name_svg)}
-<g clip-path="url(#nm)"><rect x="40" y="40" width="170" height="{int(lead * len(lines) + 40)}" fill="url(#sg)" {an("shine a-sweepName", t0 + 3.2)}/></g>
+<g clip-path="url(#nm)"><rect x="{W // 2 - name_w / 2 - 10:.0f}" y="40" width="{name_w + 20:.0f}" height="{int(lead * len(lines) + 40)}" fill="url(#sg)" {an("shine a-sweepName", t0 + 3.2)}/></g>
 {tag_svg}
 <path d="{ecg}" pathLength="1" fill="none" stroke="var(--accent)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1" stroke-dashoffset="0" {an("a-draw", t0 + 1.0)}/>
 {dot}"""

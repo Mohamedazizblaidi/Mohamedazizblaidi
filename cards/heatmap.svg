@@ -24,7 +24,7 @@
   60%{opacity:1;transform:translateY(-6px) rotate(.8deg)}80%{transform:translateY(2px) rotate(-.2deg)}
   100%{opacity:1;transform:none}}
 @keyframes cpop{0%{opacity:0;transform:scale(.3)}100%{opacity:1;transform:scale(1)}}
-@keyframes sweepName{0%{transform:translateX(-100%)}32%,100%{transform:translateX(330%)}}
+@keyframes sweepName{0%{transform:translateX(-100%)}32%,100%{transform:translateX(120%)}}
 @keyframes sweepTile{0%{transform:translateX(-110%)}38%,100%{transform:translateX(330%)}}
 @keyframes nudge{0%,100%{transform:translateX(0)}50%{transform:translateX(5px)}}
 @keyframes beat{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.7);opacity:.45}}
