@@ -1,0 +1,20 @@
+[
+ {
+  "name": "Low-contrast-image-processing-implementation",
+  "description": "A professional implementation of Adaptive Gamma Correction with Weighting Distribution (AGCWD) designed for low-contrast medical CT scan enhancement. This project features a high-precision Python reference pipeline and a real-time streaming VHDL hardware architecture, with a proposed hybrid FPGA+Memristor acceleration model.",
+  "url": "https://github.com/Mohamedazizblaidi/Low-contrast-image-processing-implementation",
+  "stars": 0,
+  "forks": 0,
+  "language": "VHDL",
+  "color": "#adb2cb"
+ },
+ {
+  "name": "Sleep-stage-classification-project-",
+  "description": "A clinical interface for EEG ingestion, signal processing, feature extraction, and automated sleep-stage inference using a PyTorch CNN model. Built with FastAPI and a browser-based frontend.",
+  "url": "https://github.com/Mohamedazizblaidi/Sleep-stage-classification-project-",
+  "stars": 0,
+  "forks": 0,
+  "language": "Jupyter Notebook",
+  "color": "#DA5B0B"
+ }
+]
