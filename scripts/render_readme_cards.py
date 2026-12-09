@@ -50,9 +50,9 @@ PROFILE = {
     "tagline": "Biomedical Engineering student. Building intelligent solutions "
                "for real-world healthcare.",
     # Optional. Square-ish photo; it is cropped, resized and embedded.
-    # Leave the file absent and the hero shows your initials instead.
+    # Leave the file absent and initials empty to show no circle at all.
     "portrait": ROOT / "assets" / "portrait.jpg",
-    "initials": "MB",
+    "initials": "",
 }
 
 # Colours. Kept from the kit's teal/ECG palette; edit to match your site if you add one.
@@ -408,15 +408,22 @@ def card_hero() -> str:
 
     cx, cy, r = 726, 158, 104
     img64 = portrait_image(PROFILE["portrait"])
+    show_face = bool(img64 or PROFILE["initials"].strip())
+    rings = ""
+    if show_face:
+        rings = (f'<circle cx="{cx}" cy="{cy}" r="{r + 22}" fill="none" stroke="var(--accent)" stroke-opacity=".35" stroke-dasharray="3 9" stroke-linecap="round" {an("a-spin", 0)}/>\n'
+                 f'<circle cx="{cx}" cy="{cy}" r="{r + 5}" fill="none" stroke="var(--accent)" stroke-width="2" {an("a-fade", t0 + .5)}/>')
     if img64:
         face = (f'<g {an("a-pop cc", t0 + .35)}>'
                 f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="var(--soft)"/>'
                 f'<image href="data:image/jpeg;base64,{img64}" x="{cx - r}" y="{cy - r}" width="{2 * r}" '
                 f'height="{2 * r}" clip-path="url(#face)" preserveAspectRatio="xMidYMid slice"/></g>')
-    else:
+    elif show_face:
         face = (f'<g {an("a-pop cc", t0 + .35)}><circle cx="{cx}" cy="{cy}" r="{r}" fill="var(--soft)"/>'
                 f'<text x="{cx}" y="{cy + 30}" text-anchor="middle" font-size="86" class="serif acc">'
                 f'{esc(PROFILE["initials"])}</text></g>')
+    else:
+        face = ""
 
     ecg = ecg_path(48, 852, 332)
     dot = ""
@@ -427,8 +434,7 @@ def card_hero() -> str:
                f'</circle></g>')
 
     body = f"""{card_bg(W, h)}
-<circle cx="{cx}" cy="{cy}" r="{r + 22}" fill="none" stroke="var(--accent)" stroke-opacity=".35" stroke-dasharray="3 9" stroke-linecap="round" {an("a-spin", 0)}/>
-<circle cx="{cx}" cy="{cy}" r="{r + 5}" fill="none" stroke="var(--accent)" stroke-width="2" {an("a-fade", t0 + .5)}/>
+{rings}
 {face}
 <text x="48" y="70" font-size="13" letter-spacing="2.2" {an("mono mm acc a-fade", t0 + .1)}>{esc(PROFILE["kicker"].upper())}</text>
 {"".join(name_svg)}
@@ -436,8 +442,8 @@ def card_hero() -> str:
 {tag_svg}
 <path d="{ecg}" pathLength="1" fill="none" stroke="var(--accent)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1" stroke-dashoffset="0" {an("a-draw", t0 + 1.0)}/>
 {dot}"""
-    defs = (f'<clipPath id="face"><circle cx="{cx}" cy="{cy}" r="{r}"/></clipPath>'
-            f'<clipPath id="nm">{"".join(clip_texts)}</clipPath>'
+    face_clip = f'<clipPath id="face"><circle cx="{cx}" cy="{cy}" r="{r}"/></clipPath>' if img64 else ""
+    defs = (face_clip + f'<clipPath id="nm">{"".join(clip_texts)}</clipPath>'
             '<linearGradient id="sg" x1="0" x2="1" y1="0" y2="0">'
             '<stop offset="0" stop-color="var(--accent)" stop-opacity="0"/>'
             '<stop offset=".5" stop-color="var(--accent)" stop-opacity=".95"/>'

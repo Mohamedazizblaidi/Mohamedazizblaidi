@@ -14,11 +14,10 @@
 .l1{fill:var(--accent);fill-opacity:.26}.l2{fill:var(--accent);fill-opacity:.5}
 .l3{fill:var(--accent);fill-opacity:.75}.l4{fill:var(--accent)}
 </style>
-<defs><clipPath id="face"><circle cx="726" cy="158" r="104"/></clipPath><clipPath id="nm"><text x="48" y="140" font-size="68" class="serif">Mohamed Aziz</text><text x="48" y="209" font-size="68" class="serif">Blaidi</text></clipPath><linearGradient id="sg" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="var(--accent)" stop-opacity="0"/><stop offset=".5" stop-color="var(--accent)" stop-opacity=".95"/><stop offset="1" stop-color="var(--accent)" stop-opacity="0"/></linearGradient></defs>
+<defs><clipPath id="nm"><text x="48" y="140" font-size="68" class="serif">Mohamed Aziz</text><text x="48" y="209" font-size="68" class="serif">Blaidi</text></clipPath><linearGradient id="sg" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="var(--accent)" stop-opacity="0"/><stop offset=".5" stop-color="var(--accent)" stop-opacity=".95"/><stop offset="1" stop-color="var(--accent)" stop-opacity="0"/></linearGradient></defs>
 <rect x=".5" y=".5" width="899" height="375" rx="22" fill="var(--card)" stroke="var(--line)"/>
-<circle cx="726" cy="158" r="126" fill="none" stroke="var(--accent)" stroke-opacity=".35" stroke-dasharray="3 9" stroke-linecap="round" class="a-spin"/>
-<circle cx="726" cy="158" r="109" fill="none" stroke="var(--accent)" stroke-width="2" class="a-fade"/>
-<g class="a-pop cc"><circle cx="726" cy="158" r="104" fill="var(--soft)"/><text x="726" y="188" text-anchor="middle" font-size="86" class="serif acc">MB</text></g>
+
+
 <text x="48" y="70" font-size="13" letter-spacing="2.2" class="mono mm acc a-fade">BIOMEDICAL ENGINEERING  /  MACHINE LEARNING</text>
 <text x="48" y="140" font-size="68" class="serif ink a-rise">Mohamed Aziz</text><text x="48" y="209" font-size="68" class="serif ink a-rise">Blaidi</text>
 <g clip-path="url(#nm)"><rect x="40" y="40" width="170" height="178" fill="url(#sg)" class="shine a-sweepName"/></g>

@@ -51,11 +51,10 @@
   .smil,.cf{display:none!important}
 }
 .r0{animation-delay:calc(var(--d,0s) + 0.000s)}.r1{animation-delay:calc(var(--d,0s) + 0.022s)}.r2{animation-delay:calc(var(--d,0s) + 0.044s)}.r3{animation-delay:calc(var(--d,0s) + 0.066s)}.r4{animation-delay:calc(var(--d,0s) + 0.088s)}.r5{animation-delay:calc(var(--d,0s) + 0.110s)}.r6{animation-delay:calc(var(--d,0s) + 0.132s)}</style>
-<defs><clipPath id="face"><circle cx="726" cy="158" r="104"/></clipPath><clipPath id="nm"><text x="48" y="140" font-size="68" class="serif">Mohamed Aziz</text><text x="48" y="209" font-size="68" class="serif">Blaidi</text></clipPath><linearGradient id="sg" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="var(--accent)" stop-opacity="0"/><stop offset=".5" stop-color="var(--accent)" stop-opacity=".95"/><stop offset="1" stop-color="var(--accent)" stop-opacity="0"/></linearGradient></defs>
+<defs><clipPath id="nm"><text x="48" y="140" font-size="68" class="serif">Mohamed Aziz</text><text x="48" y="209" font-size="68" class="serif">Blaidi</text></clipPath><linearGradient id="sg" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="var(--accent)" stop-opacity="0"/><stop offset=".5" stop-color="var(--accent)" stop-opacity=".95"/><stop offset="1" stop-color="var(--accent)" stop-opacity="0"/></linearGradient></defs>
 <rect x=".5" y=".5" width="899" height="375" rx="22" fill="var(--card)" stroke="var(--line)"/>
-<circle cx="726" cy="158" r="126" fill="none" stroke="var(--accent)" stroke-opacity=".35" stroke-dasharray="3 9" stroke-linecap="round" class="a-spin"/>
-<circle cx="726" cy="158" r="109" fill="none" stroke="var(--accent)" stroke-width="2" class="a-fade" style="animation-delay:0.50s;"/>
-<g class="a-pop cc" style="animation-delay:0.35s;"><circle cx="726" cy="158" r="104" fill="var(--soft)"/><text x="726" y="188" text-anchor="middle" font-size="86" class="serif acc">MB</text></g>
+
+
 <text x="48" y="70" font-size="13" letter-spacing="2.2" class="mono mm acc a-fade" style="animation-delay:0.10s;">BIOMEDICAL ENGINEERING  /  MACHINE LEARNING</text>
 <text x="48" y="140" font-size="68" class="serif ink a-rise" style="animation-delay:0.25s;">Mohamed Aziz</text><text x="48" y="209" font-size="68" class="serif ink a-rise" style="animation-delay:0.43s;">Blaidi</text>
 <g clip-path="url(#nm)"><rect x="40" y="40" width="170" height="178" fill="url(#sg)" class="shine a-sweepName" style="animation-delay:3.20s;"/></g>
