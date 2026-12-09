@@ -44,7 +44,7 @@ REPOS_FILE = ROOT / "data" / "repos.json"
 PROFILE = {
     "login": "Mohamedazizblaidi",
     # Inferred from the username: correct it if your name is spelled differently.
-    "name_lines": ["Mohamed Aziz", "Blaidi"],
+    "name_lines": ["Mohamed Aziz Blaidi"],
     "kicker": "Biomedical engineering  /  Machine learning",
     # Taken from your current README.
     "tagline": "Biomedical Engineering student. Building intelligent solutions "
@@ -390,11 +390,11 @@ def card_hero() -> str:
     h, t0 = 376, T_HERO
     lines = PROFILE["name_lines"]
     size = 96
-    while max(text_width("serif", l, size) for l in lines) > 800 and size > 40:
+    while max(text_width("serif", l, size) for l in lines) > 820 and size > 40:
         size -= 2
     lead = size * 1.02
     name_w = max(text_width("serif", l, size) for l in lines)
-    y1 = 132
+    y1 = 176
     name_svg, clip_texts = [], []
     for i, line in enumerate(lines):
         y = y1 + i * lead
@@ -426,7 +426,7 @@ def card_hero() -> str:
     else:
         face = ""
 
-    ecg = ecg_path(48, 852, 346)
+    ecg = ecg_path(48, 852, 336)
     dot = ""
     if not STATIC:  # SMIL pulse that travels along the trace after it has drawn in
         dot = (f'<g class="smil"><circle r="5" fill="var(--accent)" opacity="0">'
@@ -437,9 +437,9 @@ def card_hero() -> str:
     body = f"""{card_bg(W, h)}
 {rings}
 {face}
-<text x="450" y="58" text-anchor="middle" font-size="13" letter-spacing="2.2" {an("mono mm acc a-fade", t0 + .1)}>{esc(PROFILE["kicker"].upper())}</text>
+<text x="450" y="92" text-anchor="middle" font-size="13" letter-spacing="2.2" {an("mono mm acc a-fade", t0 + .1)}>{esc(PROFILE["kicker"].upper())}</text>
 {"".join(name_svg)}
-<g clip-path="url(#nm)"><rect x="{W // 2 - name_w / 2 - 10:.0f}" y="40" width="{name_w + 20:.0f}" height="{int(lead * len(lines) + 40)}" fill="url(#sg)" {an("shine a-sweepName", t0 + 3.2)}/></g>
+<g clip-path="url(#nm)"><rect x="{W // 2 - name_w / 2 - 10:.0f}" y="80" width="{name_w + 20:.0f}" height="{int(lead + 50)}" fill="url(#sg)" {an("shine a-sweepName", t0 + 3.2)}/></g>
 {tag_svg}
 <path d="{ecg}" pathLength="1" fill="none" stroke="var(--accent)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1" stroke-dashoffset="0" {an("a-draw", t0 + 1.0)}/>
 {dot}"""
