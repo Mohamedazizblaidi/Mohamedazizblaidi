@@ -16,5 +16,14 @@
   "forks": 0,
   "language": "Jupyter Notebook",
   "color": "#DA5B0B"
+ },
+ {
+  "name": "EEG-SVC-RBF-FPGA",
+  "description": "Open-source fixed-point SVC-RBF inference core for subject-level EEG research, with ML analysis, VHDL RTL, verification scripts and synthesis estimates. Research-only, not a medical device.",
+  "url": "https://github.com/Mohamedazizblaidi/EEG-SVC-RBF-FPGA",
+  "stars": 0,
+  "forks": 0,
+  "language": "VHDL",
+  "color": "#adb2cb"
  }
 ]
