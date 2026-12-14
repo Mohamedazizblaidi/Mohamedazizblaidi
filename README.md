@@ -1,1 +1,1 @@
-Biomedical Engineering student | Building intelligent solutions for real-world healthcare.
+Biomedical Engineering student | Medical AI, biomedical signals, medical imaging & intelligent healthcare systems.
